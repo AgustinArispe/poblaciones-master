@@ -1,0 +1,64 @@
+{% import "macros.html.twig" as macros %}
+{% if not htmltitle is defined %}
+{% set htmltitle = 'Poblaciones' %}
+{% endif %}
+<html lang="es">
+	<head>
+	<meta charset="utf-8">
+	<title>{{ handleTitle }}
+	</title>
+	<meta name='keywords' content='mapas, georreferenciación, datos espaciales, cartografías'>
+	{% for meta in metadata %}{{
+		macros.metaInfo(meta.name, meta.value) }}
+	{% endfor %}
+	<meta name="generator" content="poblaciones.org">
+	<link rel="shortcut icon" href="/favicon.ico">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	</head>
+	<body style="font-size: 20px;">
+	<h2>{{ handleTitle }} (mapa)
+	{% if selfNavigateLink is defined %}
+		-&gt; <a target="_blank" href='{{ selfNavigateLink }}'>link</a>
+	{% endif %}
+	</h2>
+
+	{% for item in items %}
+		{% if item.Name %}
+			<h4>{{ item.Name }}</h4>
+		{% endif %}
+		<p>{{ item.Value }}</p>
+	{% endfor %}
+
+	{% if links is defined %}
+    <h4>Indicadores</h4>
+		{% for link in links %}
+			<p><a href='{{ canonical }}/{{ link.Id }}{{ (debugParam ? '?debug=1' : '') }}'> {{ link.Name }}</a></p>
+	{% endfor %}
+	{% endif %}
+
+	{% if variables is defined %}
+    <h4>Variables</h4>
+		{% for variable in variables %}
+			<p>{{ variable }}</p>
+	{% endfor %}
+	{% endif %}
+
+	{% if regions is defined %}
+		{% for regionName, elements in regions %}
+			<h4>{{ regionName }}</h4>
+			<p>
+			{% for item in elements %}
+				<a href='{{ canonical_base }}/{{ item.Id }}{{ (debugParam == 1 ? '?debug=1' : '') }}'> {{ item.Name }}</a>{{
+				(loop.last ? '.' : ', ') }}
+			{% endfor %}
+			</p>
+		{% endfor %}
+	{% endif %}
+
+	{% if metadata_pdf is defined %}
+    <h4>Metadatos</h4>
+		<p><a href='{{ metadata_pdf }}'>{{ metadata_pdf }}</a></p>
+	{% endif %}
+
+	</body>
+</html>

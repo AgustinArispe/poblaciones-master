@@ -1,0 +1,35 @@
+includes:
+	- src/framework/phpstan.neon
+
+parameters:
+	reportUnmatchedIgnoredErrors:
+		false
+	excludePaths:
+		- vendor
+		- routes
+		- compilation_cache
+		- doctrine_proxies
+		- src/classes/shapefile
+		- storage
+		- web/phpinfo2.php
+		- web/index.php
+		- web/b.php
+		- tests/routesTest.php
+		- src/classes/readers/ShapefileReader.php
+	ignoreErrors:
+		- '#Function vd not found.#'
+		- '#Function pr not found.#'
+		- '#Function ec not found.#'
+		- '#of class Symfony\\Component\\Serializer\\Normalizer\\DateTimeNormalizer#'
+		- '#on an unknown class simple_html_dom#'
+		- '#simple_html_dom not found#'
+		- '#Parameter .* has invalid typehint type helena\\entities\\backoffice\\geometry.#'
+		- '#Parameter .* has invalid typehint type helena\\entities\\backoffice\\point.#'
+		- '#Property .* has unknown class helena\\entities\\backoffice\\geometry as its type.#'
+		- '#Property .* has unknown class helena\\entities\\backoffice\\point as its type.#'
+		- '#Return typehint of method .* has invalid type helena\\entities\\backoffice\\geometry.#'
+		- '#Return typehint of method .* has invalid type helena\\entities\\backoffice\\point.#'
+		- '#Function time_elapsed not found.#'
+		- '#Cannot access property \$content on null#'
+		- '#Cannot access property \$file on null#'
+		- '#Function outwrite not found.#'
